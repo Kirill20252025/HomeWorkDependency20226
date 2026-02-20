@@ -26,3 +26,30 @@ public class JavaConfig {
     return new PostRepositoryStubImpl();
   }
 }
+package ru.spring.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import ru.spring.service.PostService;
+import ru.spring.repository.PostRepository;
+import ru.spring.controller.PostController;
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public PostRepository postRepository() {
+        return new PostRepository();
+    }
+
+    @Bean
+    public PostService postService(PostRepository repository) {
+        return new PostService(repository);
+    }
+
+    @Bean
+    public PostController postController(PostService service) {
+        return new PostController(service);
+    }
+}
