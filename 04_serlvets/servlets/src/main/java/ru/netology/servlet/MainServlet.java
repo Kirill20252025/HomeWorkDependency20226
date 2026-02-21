@@ -52,4 +52,14 @@ public class MainServlet extends HttpServlet {
     }
   }
 }
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 
+// ...
+
+@Override
+public void init() {
+    ApplicationContext context = new AnnotationConfigApplicationContext(AppConfig.class);
+    PostController controller = context.getBean(PostController.class);
+    this.controller = controller;
+}
